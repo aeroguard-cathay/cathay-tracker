@@ -35,16 +35,20 @@ async function unlock(user,pw){
   var buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv),additionalData:enc.encode('cathay-tracker-v1')},key,b64(e.ct));
   var txt=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
   return JSON.parse(txt)}
-$('gshared').onsubmit=async function(ev){
-  ev.preventDefault();var er=$('gerr'),u=$('gu').value,p=$('gp').value;er.textContent='';
+var busy=false;
+async function doShared(){
+  if(busy)return;var er=$('gerr'),u=$('gu').value,p=$('gp').value;er.textContent='';
   if(!u||!p){er.textContent='Enter the username and password.';return}
-  er.textContent='Checking…';
+  busy=true;er.textContent='Checking…';
   try{
     var o=await unlock(u,p);
     if(o.exp&&new Date()>new Date(o.exp+'T23:59:59')){er.textContent='This temporary login has expired.';return}
     window.__shared=1;$('gp').value='';
     run({ok:true,role:'management',name:'Shared login',data:o.data})
   }catch(x){er.textContent=(x&&x.message==='nofile')?'The shared login is not available right now.':'That username or password is not right.'}
-};
+  finally{busy=false}
+}
+$('gshared').onsubmit=function(ev){ev.preventDefault();doShared();return false};
+['gu','gp'].forEach(function(id){$(id).addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.keyCode===13){ev.preventDefault();doShared()}})});
 window.addEventListener('load',go);
 })();
