@@ -3175,3 +3175,16 @@ addEventListener('hashchange',route); route();
  $('#tmNotes').innerHTML=`<b>Sources.</b> Ryan Billman's Solo Planning Cathay.xlsx (SharePoint): IP Bid Sheet header (planes, sorties, self-check) for ${H.date?dw(H.date):'–'}; Bid Sheet solo blocks; Snapshot - Missions (last capture ${T.snapLast?dl(T.snapLast):'–'}). Booked/bid days ahead: Financial Model schedule requests. Last flight and progress: ETA results. Weather: ${T.wxSrc}. Phase I = ground school or Phase I. Ahead = 2 or more days ahead of plan.`;
 })();
 
+
+;(function(){try{
+/* Add a legend to charts that had colours but no key */
+var IDS={bdDay:1,bdMs:1,mgMon:1,ipCh:1};
+function addLegend(c){
+  if(!c||!IDS[c.canvas.id]||c._lg)return;c._lg=1;
+  var co=c.config.options=c.config.options||{};co.plugins=co.plugins||{};
+  co.plugins.legend={display:true,position:'bottom',labels:{boxWidth:12,boxHeight:12,padding:14,font:{size:12}}};
+  c.update('none');
+}
+Chart.register({id:'autoLegend',afterInit:addLegend});
+Object.keys(Chart.instances).forEach(function(k){addLegend(Chart.instances[k])});
+}catch(e){}})();
