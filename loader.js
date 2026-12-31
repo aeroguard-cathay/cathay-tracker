@@ -12,7 +12,7 @@ function run(r){
     $('gate').style.display='none';
     if(r.role!=='management'){location.hash='#ipb'}
     var w=$('whoami');w.style.display='block';w.innerHTML=(r.name||'')+' · '+(r.role==='management'?'Management':'Instructor')+'<a id="so">Sign out</a>';
-    $('so').onclick=async function(){var p=await msal();var ac=p&&p.getAllAccounts()[0];if(p)p.logoutRedirect({account:ac,postLogoutRedirectUri:location.origin+location.pathname})};
+    $('so').onclick=async function(){if(window.__shared){location.reload();return}var p=await msal();var ac=p&&p.getAllAccounts()[0];if(p)p.logoutRedirect({account:ac,postLogoutRedirectUri:location.origin+location.pathname})};
   };a.onerror=function(){say('The page could not start. Reload and try again.',false)};document.head.appendChild(a)}
 async function go(){
   if(preview){fetch('_preview/'+preview+'.json').then(function(x){return x.json()}).then(run).catch(function(){say('No preview file.',false)});return}
@@ -25,5 +25,26 @@ async function go(){
   catch(e){say('Could not reach the data service. Check your connection and try again.',true)}
 }
 $('gin').onclick=async function(){var a=await msal();if(a)a.loginRedirect({scopes:C.MS.scopes});else say('Sign-in could not load. Reload the page.',true)};
+
+/* Temporary shared login: the data file is encrypted; username + password unlock it in the browser. Nothing is sent anywhere. */
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+async function unlock(user,pw){
+  var f=await fetch('data.enc.json',{cache:'no-store'});if(!f.ok)throw new Error('nofile');var e=await f.json();
+  var enc=new TextEncoder(),km=await crypto.subtle.importKey('raw',enc.encode(user.trim().toLowerCase()+':'+pw),'PBKDF2',false,['deriveKey']);
+  var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(e.salt),iterations:e.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+  var buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv),additionalData:enc.encode('cathay-tracker-v1')},key,b64(e.ct));
+  var txt=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  return JSON.parse(txt)}
+$('gshared').onsubmit=async function(ev){
+  ev.preventDefault();var er=$('gerr'),u=$('gu').value,p=$('gp').value;er.textContent='';
+  if(!u||!p){er.textContent='Enter the username and password.';return}
+  er.textContent='Checking…';
+  try{
+    var o=await unlock(u,p);
+    if(o.exp&&new Date()>new Date(o.exp+'T23:59:59')){er.textContent='This temporary login has expired.';return}
+    window.__shared=1;$('gp').value='';
+    run({ok:true,role:'management',name:'Shared login',data:o.data})
+  }catch(x){er.textContent=(x&&x.message==='nofile')?'The shared login is not available right now.':'That username or password is not right.'}
+};
 window.addEventListener('load',go);
 })();

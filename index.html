@@ -363,9 +363,17 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 document.addEventListener('DOMContentLoaded',function(){var n=document.getElementById('nav');sync();new MutationObserver(sync).observe(n,{subtree:true,attributes:true,attributeFilter:['class']})});
 window.addEventListener('hashchange',function(){setTimeout(sync,0)})})();
 </script>
+<style id="gate-shared">
+#gate form{margin-top:18px;border-top:1px solid #e1dfd6;padding-top:12px}
+#gate .or{font-size:12.5px;color:#6a6a64;margin-bottom:8px}
+#gate input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #cfccc0;border-radius:8px;margin:0 0 8px}
+#gate form button.ghost{margin-left:0;margin-top:4px}
+#gate #gerr{color:#b42323;font-size:13px;min-height:1em;margin:6px 0 0}
+</style>
 </head>
 <body>
-<div id="gate"><div class="box"><h2>Cathay Pacific Training Tracker</h2><p id="gmsg">Sign in with your AeroGuard Microsoft account to continue.</p><div id="gbtn"><button id="gin" type="button">Sign in</button></div></div></div>
+<div id="gate"><div class="box"><h2>Cathay Pacific Training Tracker</h2><p id="gmsg">Sign in with your AeroGuard Microsoft account to continue.</p><div id="gbtn"><button id="gin" type="button">Sign in with Microsoft</button></div>
+<form id="gshared" autocomplete="off"><div class="or">or use the temporary shared login</div><input id="gu" placeholder="Username" autocapitalize="off" spellcheck="false"><input id="gp" type="password" placeholder="Password"><button type="submit" class="ghost">Open the tracker</button><p id="gerr"></p></form></div></div>
 <div id="whoami"></div>
 
 <header>
