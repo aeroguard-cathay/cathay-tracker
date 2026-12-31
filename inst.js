@@ -337,3 +337,5 @@ const barBase={borderRadius:4,borderSkipped:'start',borderWidth:0};
 
 
 document.getElementById('v-ipb').classList.add('active');
+
+;(function(){try{var l=document.getElementById('ibLede');if(l)l.innerHTML=l.innerHTML.replace('Weekly mission goals for every IP and their primary students','Your weekly mission goals for your students').replace(/\s*Use it in the IP one-on-ones[^<]*/,'');var h=document.querySelector('#v-ipb > .sechead span');if(h)h.textContent='Your report for this week'}catch(e){}})();
