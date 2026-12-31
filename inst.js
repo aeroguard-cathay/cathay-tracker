@@ -339,3 +339,32 @@ const barBase={borderRadius:4,borderSkipped:'start',borderWidth:0};
 document.getElementById('v-ipb').classList.add('active');
 
 ;(function(){try{var l=document.getElementById('ibLede');if(l)l.innerHTML=l.innerHTML.replace('Weekly mission goals for every IP and their primary students','Your weekly mission goals for your students').replace(/\s*Use it in the IP one-on-ones[^<]*/,'');var h=document.querySelector('#v-ipb > .sechead span');if(h)h.textContent='Your report for this week'}catch(e){}})();
+
+;(function(){try{
+var css=document.createElement('style');css.textContent='body.inst .ibmore{margin:8px 0 2px}body.inst .ibmore>summary{cursor:pointer;font-weight:700;font-size:13px;color:#8a5200;padding:6px 2px;list-style:none}body.inst .ibmore>summary::before{content:"\\25B8  "}body.inst .ibmore[open]>summary::before{content:"\\25BE  "}body.inst .ibmore>summary::-webkit-details-marker{display:none}body.inst #ibCards h4+p.small{display:none}body.inst #ibLegend>summary{cursor:pointer;font-weight:650;font-size:12.5px;color:var(--ink2);margin:6px 0}';
+document.head.appendChild(css);
+function tidy(){
+ var root=document.getElementById('ibCards');if(!root)return;
+ root.querySelectorAll(':scope > .card > div[style*="padding:14px 18px"] > div[style*="border-radius:12px"]').forEach(function(card){
+  if(card.dataset.tidy)return;card.dataset.tidy='1';
+  var body=card.children[1];if(!body)return;var k=[].slice.call(body.children);
+  /* k: 0 KPI grid, 1 navy banner, 2 action chips, 3 last/next grid, 4 chart+text */
+  if(k.length<5)return;
+  var d=document.createElement('details');d.className='ibmore';
+  var sm=document.createElement('summary');sm.textContent='Last week, next week plan and details';d.appendChild(sm);
+  k[1].style.display='none';
+  d.appendChild(k[3]);d.appendChild(k[4]);body.appendChild(d);
+  var ex=document.createElement('div');ex.className='ibdet';
+ });
+ /* legend paragraph -> collapsed */
+ var lg=document.querySelector('#v-ipb > .small');
+ if(lg&&!lg.dataset.tidy){lg.dataset.tidy='1';var dd=document.createElement('details');dd.id='ibLegend';dd.className='noprint';var ss=document.createElement('summary');ss.textContent='How to read this report';dd.appendChild(ss);lg.parentNode.insertBefore(dd,lg);dd.appendChild(lg);}
+ /* shorter page head */
+ var l=document.getElementById('ibLede');if(l&&!l.dataset.tidy){l.dataset.tidy='1';l.innerHTML='Your students, most urgent first. Open a student for last week, the plan for next week and details.'}
+}
+function openAll(v){document.querySelectorAll('#v-ipb details.ibmore').forEach(function(d){if(v){d.dataset.was=d.open?'1':'';d.open=true}else{d.open=d.dataset.was==='1'}})}
+window.addEventListener('beforeprint',function(){openAll(true)});window.addEventListener('afterprint',function(){openAll(false)});
+var shot=window.ibShot;if(shot)window.ibShot=async function(m){openAll(true);try{await new Promise(function(r){setTimeout(r,250)});return await shot(m)}finally{openAll(false)}};
+var root=document.getElementById('ibCards');if(root){new MutationObserver(tidy).observe(root,{childList:true});}
+tidy();
+}catch(e){}})();
