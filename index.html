@@ -347,6 +347,21 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 body.inst nav .navtop,body.inst nav .navrow,body.inst #ibPrev,body.inst #ibNext,body.inst #ibSel{display:none}
 .asof:empty{display:none}
 </style>
+<style id="nav-groups">
+nav .navtop{display:flex;gap:4px;margin-top:6px}
+nav button.grp{background:transparent;border:0;color:#e4e4e7;font:inherit;font-weight:700;font-size:14.5px;padding:8px 18px;border-radius:6px;cursor:pointer}
+nav button.grp:hover{background:#ffffff1f;color:#fff}
+nav button.grp.on{background:var(--or);color:#1a1100}
+nav .navrow{display:none;background:#ffffff0d;margin:0 -28px;padding:4px 28px 0;gap:2px}
+nav .navrow.on{display:flex}
+</style>
+<script>
+(function(){function sync(){var n=document.getElementById('nav');if(!n)return;var act=n.querySelector('.navrow a.active'),g=act?act.parentNode.dataset.g:(n.querySelector('.navrow.on')||n.querySelector('.navrow')).dataset.g;
+n.querySelectorAll('.navrow').forEach(function(r){r.classList.toggle('on',r.dataset.g===g)});n.querySelectorAll('button.grp').forEach(function(b){b.classList.toggle('on',b.dataset.g===g)})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button.grp');if(!b)return;var r=document.querySelector('#nav .navrow[data-g="'+b.dataset.g+'"] a');if(r)location.hash=r.getAttribute('href')});
+document.addEventListener('DOMContentLoaded',function(){var n=document.getElementById('nav');sync();new MutationObserver(sync).observe(n,{subtree:true,attributes:true,attributeFilter:['class']})});
+window.addEventListener('hashchange',function(){setTimeout(sync,0)})})();
+</script>
 </head>
 <body>
 <div id="gate"><div class="box"><h2>Cathay Pacific Training Tracker</h2><p id="gmsg">Sign in with your AeroGuard Microsoft account to continue.</p><div id="gbtn"><button id="gin" type="button">Sign in</button></div></div></div>
@@ -361,18 +376,11 @@ body.inst nav .navtop,body.inst nav .navrow,body.inst #ibPrev,body.inst #ibNext,
     <div class="asof" id="asof"></div>
   </div>
   <nav id="nav">
-    <div class="navtop"><a class="nk nk1" href="#dana" data-v="dana">Daily Analysis</a><a class="nk nk2" href="#mg" data-v="mg">Missions &amp; Goals</a><a class="nk nk3" href="#summary" data-v="summary">Cathay Summary</a><a class="nk nk4" href="#catch-up" data-v="catch-up">Aircraft Demand</a></div>
-    <div class="navrow">
-    <a href="#solo" data-v="solo">Solo Overview</a>
-    <a href="#class-timeline" data-v="class-timeline">Class Timeline</a>
-    <a href="#hours" data-v="hours">Flight Hours</a>
-    <a href="#bid" data-v="bid">Schedule &amp; Execution Analysis</a>
-    <a href="#cnx" data-v="cnx">Cancellation Analysis</a>
-    <a href="#ipm" data-v="ipm">IP Performance</a>
-    <a href="#ipb" data-v="ipb">IP Briefs &amp; Goals</a>
-    <a href="#tm" data-v="tm">Training Manager</a>
-    <a href="#spm" data-v="spm">SP Performance</a>
-    </div>
+    <div class="navtop"><button type="button" class="grp" data-g="0">Daily</button><button type="button" class="grp" data-g="1">Progress</button><button type="button" class="grp" data-g="2">People</button><button type="button" class="grp" data-g="3">Planning</button></div>
+    <div class="navrow" data-g="0"><a href="#dana" data-v="dana">Daily Analysis</a><a href="#bid" data-v="bid">Schedule &amp; Execution</a><a href="#cnx" data-v="cnx">Cancellations</a></div>
+    <div class="navrow" data-g="1"><a href="#mg" data-v="mg">Missions &amp; Goals</a><a href="#solo" data-v="solo">Solo Overview</a><a href="#class-timeline" data-v="class-timeline">Class Timeline</a><a href="#hours" data-v="hours">Flight Hours</a></div>
+    <div class="navrow" data-g="2"><a href="#ipb" data-v="ipb">IP Briefs &amp; Goals</a><a href="#ipm" data-v="ipm">IP Performance</a><a href="#spm" data-v="spm">SP Performance</a><a href="#tm" data-v="tm">Training Manager</a></div>
+    <div class="navrow" data-g="3"><a href="#summary" data-v="summary">Cathay Summary</a><a href="#catch-up" data-v="catch-up">Aircraft Demand</a></div>
   </nav>
 </header>
 <main>
