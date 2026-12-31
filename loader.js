@@ -9,6 +9,7 @@ function run(r){
   document.body.classList.toggle('inst',r.role!=='management');
   var s=document.createElement('script');s.textContent='const D='+JSON.stringify(r.data)+';';document.head.appendChild(s);
   var a=document.createElement('script');a.src=r.role==='management'?'app.js':'inst.js';a.onload=function(){
+    var fin=function(){if(window.route)route()};if(r.role==='management'){var h=document.createElement('script');h.src='home.js';h.onload=fin;h.onerror=fin;document.head.appendChild(h)}
     $('gate').style.display='none';
     if(r.role!=='management'){location.hash='#ipb'}
     var w=$('whoami');w.style.display='block';w.innerHTML=(r.name||'')+' · '+(r.role==='management'?'Management':'Instructor')+'<a id="so">Sign out</a>';

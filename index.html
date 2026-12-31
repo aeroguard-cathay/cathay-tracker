@@ -370,6 +370,34 @@ window.addEventListener('hashchange',function(){setTimeout(sync,0)})})();
 #gate form button.ghost{margin-left:0;margin-top:4px}
 #gate #gerr{color:#b42323;font-size:13px;min-height:1em;margin:6px 0 0}
 </style>
+<style id="home-css">
+.hm-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 14px}
+.hm-tile{display:flex;flex-direction:column;gap:3px;background:#fff;border:1px solid var(--ring);border-left:5px solid #9a9a9f;border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);min-width:0}
+.hm-tile:hover{box-shadow:0 4px 14px rgba(0,0,0,.09)}
+.hm-tile .h{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+.hm-tile .v{font-size:28px;font-weight:800;line-height:1.1}
+.hm-tile .s{font-size:12.5px;color:var(--ink2);line-height:1.35}
+.hm-tile.red{border-left-color:#c23030}.hm-tile.red .v{color:#b42323}
+.hm-tile.amber{border-left-color:#e8890c}.hm-tile.amber .v{color:#a35a00}
+.hm-tile.green{border-left-color:#1a8a3a}.hm-tile.green .v{color:#0b6a0b}
+.hm-tile.blue{border-left-color:#2a78d6}.hm-tile.blue .v{color:#1d5aa3}
+.hm-card{margin:0 0 14px}.hm-card h3{margin:0 0 2px;font-size:16px}
+.hm-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hm-ch{position:relative;height:260px}
+.hm-pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700;color:#fff;background:#8a8a8f}
+.hm-pill.red{background:#c23030}.hm-pill.amber{background:#d98200}.hm-pill.green{background:#1a8a3a}
+.hm-pts{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 10px}
+.hm-pt{display:flex;align-items:baseline;gap:8px;background:#f6f6f7;border-radius:10px;padding:8px 14px;border-left:5px solid #9a9a9f}
+.hm-pt b{font-size:22px}.hm-pt span{font-size:13px;color:var(--ink2);font-weight:600}
+.hm-pt.red{border-left-color:#c23030}.hm-pt.amber{border-left-color:#e8890c}.hm-pt.blue{border-left-color:#2a78d6}
+.hm-links{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 20px}
+.hm-links a{display:flex;flex-direction:column;gap:3px;background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px;text-decoration:none;border-bottom:3px solid var(--or)}
+.hm-links a b{font-size:16px}.hm-links a span{font-size:12.5px;color:#c9c9ce}
+.hm-links a:hover{background:#34363b}
+@media(max-width:1000px){.hm-tiles,.hm-links{grid-template-columns:repeat(2,1fr)}.hm-two{grid-template-columns:1fr}}
+@media(max-width:560px){.hm-tiles,.hm-links{grid-template-columns:1fr}}
+@media print{.hm-links{display:none}}
+</style>
 </head>
 <body>
 <div id="gate"><div class="box"><h2>Cathay Pacific Training Tracker</h2><p id="gmsg">Sign in with your AeroGuard Microsoft account to continue.</p><div id="gbtn"><button id="gin" type="button">Sign in with Microsoft</button></div>
@@ -385,7 +413,8 @@ window.addEventListener('hashchange',function(){setTimeout(sync,0)})})();
     <div class="asof" id="asof"></div>
   </div>
   <nav id="nav">
-    <div class="navtop"><button type="button" class="grp" data-g="0">Daily</button><button type="button" class="grp" data-g="1">Progress</button><button type="button" class="grp" data-g="2">People</button><button type="button" class="grp" data-g="3">Planning</button></div>
+    <div class="navtop"><button type="button" class="grp" data-g="4">Home</button><button type="button" class="grp" data-g="0">Daily</button><button type="button" class="grp" data-g="1">Progress</button><button type="button" class="grp" data-g="2">People</button><button type="button" class="grp" data-g="3">Planning</button></div>
+    <div class="navrow" data-g="4"><a href="#home" data-v="home">Overview</a></div>
     <div class="navrow" data-g="0"><a href="#dana" data-v="dana">Daily Analysis</a><a href="#bid" data-v="bid">Schedule &amp; Execution</a><a href="#cnx" data-v="cnx">Cancellations</a></div>
     <div class="navrow" data-g="1"><a href="#mg" data-v="mg">Missions &amp; Goals</a><a href="#solo" data-v="solo">Solo Overview</a><a href="#class-timeline" data-v="class-timeline">Class Timeline</a><a href="#hours" data-v="hours">Flight Hours</a></div>
     <div class="navrow" data-g="2"><a href="#ipb" data-v="ipb">IP Briefs &amp; Goals</a><a href="#ipm" data-v="ipm">IP Performance</a><a href="#spm" data-v="spm">SP Performance</a><a href="#tm" data-v="tm">Training Manager</a></div>
