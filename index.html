@@ -368,6 +368,7 @@ window.addEventListener('hashchange',function(){setTimeout(sync,0)})})();
 #gate .or{font-size:12.5px;color:#6a6a64;margin-bottom:8px}
 #gate input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #cfccc0;border-radius:8px;margin:0 0 8px}
 #gate form button.ghost{margin-left:0;margin-top:4px}
+#gate label.rem{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#3a3a36;margin:4px 0 6px;cursor:pointer}#gate label.rem input{width:auto;margin:2px 0 0;flex:none}#gate label.rem span{color:#7a7a72}
 #gate #gerr{color:#b42323;font-size:13px;min-height:1em;margin:6px 0 0}
 </style>
 <style id="home-css">
@@ -416,7 +417,7 @@ window.addEventListener('hashchange',function(){setTimeout(sync,0)})})();
 </head>
 <body>
 <div id="gate"><div class="box"><h2>Cathay Pacific Training Tracker</h2><p id="gmsg">Sign in with your AeroGuard Microsoft account to continue.</p><div id="gbtn"><button id="gin" type="button">Sign in with Microsoft</button></div>
-<form id="gshared" autocomplete="off" action="javascript:void(0)" novalidate><div class="or">or use the temporary shared login</div><input id="gu" enterkeyhint="go" placeholder="Username" autocapitalize="off" spellcheck="false"><input id="gp" type="password" enterkeyhint="go" placeholder="Password"><button type="submit" class="ghost">Open the tracker</button><p id="gerr"></p></form></div></div>
+<form id="gshared" autocomplete="off" action="javascript:void(0)" novalidate><div class="or">or use the temporary shared login</div><input id="gu" enterkeyhint="go" placeholder="Username" autocapitalize="off" spellcheck="false"><input id="gp" type="password" enterkeyhint="go" placeholder="Password"><label class="rem"><input id="gr" type="checkbox"> Remember this browser for 30 days <span>(only on your own computer)</span></label><button type="submit" class="ghost">Open the tracker</button><p id="gerr"></p></form></div></div>
 <div id="whoami"></div>
 
 <header>
