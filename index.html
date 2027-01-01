@@ -414,6 +414,41 @@ window.addEventListener('hashchange',function(){setTimeout(sync,0)})})();
 @media(max-width:560px){.hm-tiles,.hm-links{grid-template-columns:1fr}.hm-hm .big{font-size:26px}}
 @media print{.hm-links{display:none}.hm-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
+<style id="info-tip">
+.vhead h2{display:flex;align-items:center;gap:10px}
+.vhead>div:first-child{position:relative}
+button.hm-i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #8a8a90;background:#fff;color:#4a4a50;font:italic 700 13px Georgia,serif;line-height:1;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+button.hm-i:hover,button.hm-i:focus-visible,button.hm-i[aria-expanded="true"]{background:var(--or);border-color:var(--or);color:#1a1100;outline:none}
+.vhead p.lede.tip{display:none;margin:0}
+.vhead p.lede.tip.show{display:block;position:absolute;left:0;top:34px;z-index:60;width:min(640px,92vw);background:#fff;border:1px solid var(--ring);border-top:3px solid var(--or);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 16px;font-size:13.5px;line-height:1.5;max-width:none}
+@media print{.vhead p.lede.tip{display:block!important;position:static!important;box-shadow:none!important;border:0!important;padding:0!important}button.hm-i{display:none}}
+</style>
+<script>
+(function(){
+function setup(){
+ if(document.body.classList.contains('inst'))return;
+ document.querySelectorAll('.view:not(#v-home) .vhead > div:first-child').forEach(function(box){
+  var h=box.querySelector('h2'),p=box.querySelector('p.lede');if(!h||!p||h.querySelector('.hm-i'))return;
+  var b=document.createElement('button');b.type='button';b.className='hm-i noprint';b.textContent='i';b.setAttribute('aria-label','About this page');b.setAttribute('aria-expanded','false');
+  h.appendChild(b);p.classList.add('tip');
+  function show(v){p.classList.toggle('show',v);b.setAttribute('aria-expanded',v?'true':'false')}
+  var pin=false,t=null;
+  b.addEventListener('mouseenter',function(){clearTimeout(t);show(true)});
+  b.addEventListener('mouseleave',function(){t=setTimeout(function(){if(!pin)show(false)},200)});
+  p.addEventListener('mouseenter',function(){clearTimeout(t)});
+  p.addEventListener('mouseleave',function(){t=setTimeout(function(){if(!pin)show(false)},200)});
+  b.addEventListener('click',function(e){e.stopPropagation();pin=!pin;show(pin)});
+  b.addEventListener('focus',function(){show(true)});
+  b.addEventListener('blur',function(){if(!pin)show(false)});
+  document.addEventListener('click',function(e){if(pin&&!box.contains(e.target)){pin=false;show(false)}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){pin=false;show(false)}});
+ });
+}
+window.__infoTips=setup;
+document.addEventListener('DOMContentLoaded',setup);
+window.addEventListener('load',function(){setup();setTimeout(setup,800)});
+})();
+</script>
 </head>
 <body>
 <div id="gate"><div class="box"><h2>Cathay Pacific Training Tracker</h2><p id="gmsg">Sign in with your AeroGuard Microsoft account to continue.</p><div id="gbtn"><button id="gin" type="button">Sign in with Microsoft</button></div>
