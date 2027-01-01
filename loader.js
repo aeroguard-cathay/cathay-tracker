@@ -4,6 +4,7 @@ var qs=new URLSearchParams(location.search),preview=qs.get('preview');
 function say(t,btn){$('gmsg').textContent=t;$('gbtn').style.display=btn?'':'none'}
 async function msal(){if(pca)return pca;if(!window.msal)return null;pca=new window.msal.PublicClientApplication({auth:{clientId:C.MS.cid,authority:'https://login.microsoftonline.com/'+C.MS.tid,redirectUri:location.origin+location.pathname},cache:{cacheLocation:'sessionStorage'}});if(pca.initialize)await pca.initialize();return pca}
 async function token(){var a=await msal();if(!a)return null;await a.handleRedirectPromise().catch(function(){});var ac=a.getAllAccounts()[0];if(!ac)return null;try{return{t:(await a.acquireTokenSilent({scopes:C.MS.scopes,account:ac})).accessToken,ac:ac}}catch(e){return null}}
+window.__api=async function(action,extra){var t=await token();if(!t)return{ok:false,error:'Please sign in with Microsoft to do this.'};var x=await fetch(C.FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({token:t.t,action:action},extra||{}))});return x.json()};
 function run(r){
   if(!r||!r.ok||!r.data){say(r&&r.error?r.error:'Your account is not set up for this site yet. Ask Captain Arnarson to add you.',false);return}
   var ov=null,full=r;try{ov=JSON.parse(sessionStorage.getItem('cathayView')||'null')}catch(e){}
@@ -14,7 +15,7 @@ function run(r){
   document.body.classList.toggle('inst',r.role!=='management');
   var s=document.createElement('script');s.textContent='const D='+JSON.stringify(r.data)+';';document.head.appendChild(s);
   var a=document.createElement('script');a.src=r.role==='management'?'app.js':'inst.js';a.onload=function(){
-    var fin=function(){if(window.route)route()};if(r.role==='management'){var h=document.createElement('script');h.src='home.js';h.onload=fin;h.onerror=fin;document.head.appendChild(h)}
+    var fin=function(){if(window.route)route()};if(r.role==='management'){var h=document.createElement('script');h.src='home.js';h.onload=function(){var e=document.createElement('script');e.src='excl.js';e.onload=fin;e.onerror=fin;document.head.appendChild(e)};h.onerror=fin;document.head.appendChild(h)}
     $('gate').style.display='none';
     if(r.role!=='management'){location.hash='#ipb'}
     var w=$('whoami');w.style.display='block';

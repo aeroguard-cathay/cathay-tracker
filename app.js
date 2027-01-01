@@ -1958,7 +1958,7 @@ window.__sp={makeXlsx,makePdf};
  render();
 })();
 
-function route(){const v=(location.hash||'#home').slice(1);const ok=['home','dana','mg','summary','catch-up','solo','class-timeline','hours','bid','cnx','ipm','ipb','tm','spm'].includes(v)?v:'home';
+function route(){const v=(location.hash||'#home').slice(1);const ok=['home','excl','dana','mg','summary','catch-up','solo','class-timeline','hours','bid','cnx','ipm','ipb','tm','spm'].includes(v)?v:'home';
  if(['bid-dual','bid-solo','resources'].includes(ok))window.__initTools();
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+ok));
  document.querySelectorAll('#nav a,#toolbar a').forEach(a=>a.classList.toggle('active',a.dataset.v===ok));
