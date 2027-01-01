@@ -439,6 +439,34 @@ button.hm-i:hover,button.hm-i:focus-visible,button.hm-i[aria-expanded="true"]{ba
 .vhead p.lede.tip{display:none;margin:0}
 .vhead p.lede.tip.show{display:block;position:absolute;left:0;top:34px;z-index:60;width:min(640px,92vw);background:#fff;border:1px solid var(--ring);border-top:3px solid var(--or);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 16px;font-size:13.5px;line-height:1.5;max-width:none}
 @media print{.vhead p.lede.tip{display:block!important;position:static!important;box-shadow:none!important;border:0!important;padding:0!important}button.hm-i{display:none}}
+/* phone: compact, non-sticky header; no sideways scrolling; smaller "signed in" bar */
+@media(max-width:700px){
+header{position:static;padding:8px 12px 0;box-shadow:none}
+header .top{gap:6px}
+header .brandrow{gap:8px;flex-wrap:nowrap}
+header .logo{height:30px;margin:0}
+header .logo2{height:24px;margin:0}
+header .uni{display:none}
+header .brandrow>div:not(.logo){padding-left:8px}
+header .eyebrow{font-size:9px;letter-spacing:.12em}
+header h1{font-size:15px;margin:2px 0 0}
+header p{display:none}
+.asof{font-size:11px;padding:3px 9px;gap:6px}
+.asof::before{width:7px;height:7px}
+nav{margin-top:6px;gap:0}
+nav .navtop{gap:2px;flex-wrap:wrap}
+nav a.nk,nav a.nk1,nav a.nk2,nav a.nk3,nav a.nk4,nav .navtop .grp{padding:6px 9px;font-size:13px}
+nav .navrow{gap:0;max-width:100%}
+nav .navrow a{padding:6px 9px;font-size:12.5px}
+body{overflow-x:hidden;padding-bottom:64px}
+main{padding-top:10px;min-width:0}
+main *{min-width:0}
+main img,main svg,main canvas{max-width:100%}
+main .grid[style*="minmax"],main div[style*="auto-fit,minmax"],main div[style*="auto-fill,minmax"]{grid-template-columns:1fr!important}
+#whoami{left:8px;right:8px;bottom:6px;font-size:11px;padding:4px 10px;line-height:1.5;text-align:center}
+#whoami select{font-size:11px;max-width:120px}#whoami a{margin-left:6px;white-space:nowrap}
+#whoami .vs{margin-left:6px}
+}
 </style>
 <script>
 (function(){
@@ -1324,5 +1352,12 @@ window.addEventListener('load',function(){setup();setTimeout(setup,800)});
 <script src="vendor.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
 <script src="loader.js"></script>
+<script>
+/* phone: a table wider than the screen scrolls inside its own box instead of moving the whole page */
+(function(){var t=0;function wrap(){if(innerWidth>700)return;[].forEach.call(document.querySelectorAll('main table'),function(tb){if(tb.closest('.mwrap'))return;var p=tb.parentElement,ok=false;while(p&&p.tagName!=='MAIN'){var o=getComputedStyle(p).overflowX;if(o==='auto'||o==='scroll'){ok=true;break}p=p.parentElement}if(!ok){var w=document.createElement('div');w.className='mwrap';w.style.cssText='overflow-x:auto;max-width:100%';tb.parentNode.insertBefore(w,tb);w.appendChild(tb)}})}
+function later(){clearTimeout(t);t=setTimeout(wrap,120)}
+function start(){var m=document.querySelector('main');if(!m)return;new MutationObserver(later).observe(m,{childList:true,subtree:true});later()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();
+</script>
 </body>
 </html>
