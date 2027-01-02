@@ -364,6 +364,11 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 #gate .box{border-top:4px solid var(--or)}
 body.inst nav .navtop,body.inst nav .navrow,body.inst #ibPrev,body.inst #ibNext,body.inst #ibSel{display:none}
 .asof:empty{display:none}
+.asof::before{animation:livePulse 1.8s ease-out infinite}
+.asof.late::before{background:#f0a020;box-shadow:0 0 0 3px #f0a02033;animation:none}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(62,207,110,.75);transform:scale(1)}50%{transform:scale(1.18)}70%{box-shadow:0 0 0 9px rgba(62,207,110,0)}100%{box-shadow:0 0 0 0 rgba(62,207,110,0);transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.asof::before{animation:none}}
+@media print{.asof::before{animation:none}}
 </style>
 <style id="nav-groups">
 nav .navtop{display:flex;gap:4px;margin-top:6px}

@@ -23,7 +23,7 @@ const barBase={borderRadius:4,borderSkipped:'start',borderWidth:0};
 
 const ASOF=D.hist.dates[D.hist.dates.length-1];const asof=new Date(ASOF+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const AV=D.fleetAvail;
-{const u=D._updated?new Date(D._updated):null;$('#asof').textContent=u&&!isNaN(u)?'Updated '+u.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+', '+u.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'Data as of '+asof;} $('#asof2').textContent=asof;
+{const u=D._updated?new Date(D._updated):null;$('#asof').textContent=u&&!isNaN(u)?'Updated '+u.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+', '+u.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'Data as of '+asof;$('#asof').classList.toggle('late',!u||isNaN(u)||Date.now()-u>20*36e5);} $('#asof2').textContent=asof;
 
 /* ---------- derived numbers ---------- */
 const R=D.ranking, TL=D.studentTimeline, CS=D.classSummary.filter(c=>/^(CPA|Total)/.test(c.Class||'')), LV=D.levers;
