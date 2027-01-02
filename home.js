@@ -75,7 +75,7 @@ var charts='<div class="hm-two"><div class="card hm-card"><h3>Missions completed
 var links=[['dana','Daily','Flying, cancellations, schedule and execution'],['mg','Progress','Missions and goals, solos, class timeline, flight hours'],['ipb','People','IP briefs, IP and student performance, training manager'],['summary','Planning','Cathay summary and aircraft demand']];
 var lk='<div class="hm-links">'+links.map(function(l){return '<a href="#'+l[0]+'"><b>'+l[1]+'</b><span>'+l[2]+'</span></a>'}).join('')+'</div>';
 
-var html='<div class="vhead"><div style="flex:1"><h2>Overview</h2><p class="lede">The most important numbers on one page. Data as of <b>'+dl(asOf)+'</b>. Click any tile to open its page.</p></div><button class="sotab noprint" onclick="window.print()">Print / save as PDF</button></div>'+hero+tl+classes+charts+att+lk;
+var html='<div class="vhead"><div style="flex:1"><h2>Overview</h2><p class="lede">The most important numbers on one page. Graded results through <b>'+dl(asOf)+'</b>. Click any tile to open its page.</p></div><button class="sotab noprint" onclick="window.print()">Print / save as PDF</button></div>'+hero+tl+classes+charts+att+lk;
 var sec=document.createElement('section');sec.className='view';sec.id='v-home';sec.innerHTML=html;
 var mn=document.querySelector('main');mn.insertBefore(sec,mn.firstChild);
 
