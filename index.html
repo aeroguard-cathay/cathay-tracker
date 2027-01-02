@@ -1354,7 +1354,7 @@ window.addEventListener('load',function(){setup();setTimeout(setup,800)});
 <script src="config.js"></script>
 <script src="vendor.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
-<script src="loader.js"></script>
+<script src="loader.js?v=20270102"></script>
 <script>
 /* phone: a table wider than the screen scrolls inside its own box instead of moving the whole page */
 (function(){var t=0;function wrap(){if(innerWidth>700)return;[].forEach.call(document.querySelectorAll('main table'),function(tb){if(tb.closest('.mwrap'))return;var p=tb.parentElement,ok=false;while(p&&p.tagName!=='MAIN'){var o=getComputedStyle(p).overflowX;if(o==='auto'||o==='scroll'){ok=true;break}p=p.parentElement}if(!ok){var w=document.createElement('div');w.className='mwrap';w.style.cssText='overflow-x:auto;max-width:100%';tb.parentNode.insertBefore(w,tb);w.appendChild(tb)}})}

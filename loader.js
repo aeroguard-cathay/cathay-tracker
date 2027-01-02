@@ -14,8 +14,8 @@ function run(r){
   }
   document.body.classList.toggle('inst',r.role!=='management');
   var s=document.createElement('script');s.textContent='const D='+JSON.stringify(r.data)+';';document.head.appendChild(s);
-  var a=document.createElement('script');a.src=r.role==='management'?'app.js':'inst.js';a.onload=function(){
-    var fin=function(){if(window.route)route()};if(r.role==='management'){var h=document.createElement('script');h.src='home.js';h.onload=function(){var e=document.createElement('script');e.src='excl.js';e.onload=fin;e.onerror=fin;document.head.appendChild(e)};h.onerror=fin;document.head.appendChild(h)}
+  var a=document.createElement('script');var nv='?v='+Math.floor(Date.now()/6e4);a.src=(r.role==='management'?'app.js':'inst.js')+nv;a.onload=function(){
+    var fin=function(){if(window.route)route()};if(r.role==='management'){var h=document.createElement('script');h.src='home.js'+nv;h.onload=function(){var e=document.createElement('script');e.src='excl.js'+nv;e.onload=fin;e.onerror=fin;document.head.appendChild(e)};h.onerror=fin;document.head.appendChild(h)}
     $('gate').style.display='none';
     if(r.role!=='management'){location.hash='#ipb'}
     var w=$('whoami');w.style.display='block';
