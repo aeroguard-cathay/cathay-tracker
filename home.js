@@ -38,7 +38,7 @@ var WK=(D.mg.wk||[]);
 tiles.push({h:'Last 7 days',v:n0(K[3].v),s:'missions completed \u00b7 plan needs '+n0(wk7),t:K[3].v>=wk7?'green':'red',go:'mg',vis:bar(K[3].v/wk7,K[3].v>=wk7?GRN:RED)});
 tiles.push({h:'Weekly trend',v:sg(K[4].v),s:'missions made up (+) or lost (\u2212) last week',t:K[4].v>=0?'green':'red',go:'mg',vis:spark(WK.slice(-10).map(function(w){return w.done}),K[4].v>=0?GRN:RED,170,34)});
 if(D.goals&&D.goals.hours){var hh=0;Object.keys(D.goals.hours.cls||{}).forEach(function(c){hh+=D.goals.hours.cls[c].h});var gl=D.goals.hours.goal,exp=gl*D.goals.el/D.goals.nd;
- tiles.push({h:'December flight hours',v:n0(hh)+' h',s:'goal '+n0(gl)+' h \u00b7 line = where goal pace is today',t:hh>=exp?'green':'amber',go:'mg',vis:bar(hh/gl,hh>=exp?GRN:AMB,exp/gl)})}
+ tiles.push({h:new Date(D.goals.month+'-01T00:00:00').toLocaleDateString('en-GB',{month:'long'})+' flight hours',v:n0(hh)+' h',s:'goal '+n0(gl)+' h \u00b7 line = where goal pace is today',t:hh>=exp?'green':'amber',go:'mg',vis:bar(hh/gl,hh>=exp?GRN:AMB,exp/gl)})}
 var dd=D.dana&&D.dana.days&&D.dana.days[D.dana.days.length-1];
 if(dd){var sch=dd.pD+dd.pS,cmp=dd.cD+dd.cS,cx=dd.xD+dd.xS,top='',best=0;Object.keys(dd.cat||{}).forEach(function(k){if(dd.cat[k]>best){best=dd.cat[k];top=k}});
  tiles.push({h:'Last flying day \u00b7 '+ds(dd.d),v:cmp+' of '+sch,s:'flights flown \u00b7 '+cx+' cancelled'+(top?', mostly '+top.toLowerCase():''),t:cmp/sch>=.75?'green':cmp/sch>=.5?'amber':'red',go:'dana',vis:bar(cmp/sch,cmp/sch>=.75?GRN:cmp/sch>=.5?AMB:RED)})}

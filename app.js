@@ -3188,3 +3188,11 @@ function addLegend(c){
 Chart.register({id:'autoLegend',afterInit:addLegend});
 Object.keys(Chart.instances).forEach(function(k){addLegend(Chart.instances[k])});
 }catch(e){}})();
+
+/* Results closed today (Daily Analysis). Kept apart from every average until the day is finished. */
+;(function(){const T=D.today,el=document.getElementById('daNow');if(!el||!T||!T.rows||!T.rows.length)return;
+ const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const n=new Date(),iso=n.toLocaleDateString('en-CA',{timeZone:'America/Phoenix'});
+ const K={dual:'Dual',solo:'Solo',aatd:'AATD',brief:'Brief',ground:'Ground'},R=T.rows,c=g=>R.filter(r=>r[6]===g).length,day=new Date(T.d+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+ const S=((D.act||{}).days||[]).find(d=>d.d===T.d),sch=S?['dual','solo','aatd','brief'].reduce((s,k)=>s+((S[k]||{}).sch||0),0):0;const G={S:['Completed','#0b6a0b'],U:['Unsatisfactory','#b42323'],I:['Incomplete','#b06a00'],X:['Cancelled','#8a8a83']};
+ el.style.display='block';el.innerHTML=`<h3 style="margin:0 0 4px">${T.d===iso?'So far today':'Results for'} · ${e(day)}</h3><p class="cap">Closed out in Talon by ${e(T.at)} Arizona time${sch?`, ${sch} activities scheduled`:''}. Not in the averages or days behind until the day is finished.</p><div style="display:flex;gap:18px;flex-wrap:wrap;margin:6px 0">${Object.keys(G).filter(g=>c(g)).map(g=>`<div><div class="small">${G[g][0]}</div><div style="font-size:24px;font-weight:800;color:${G[g][1]}">${c(g)}</div></div>`).join('')}</div><details><summary style="cursor:pointer;font-weight:650">Show all ${R.length}</summary><div class="tablewrap" style="max-height:360px;margin-top:6px"><table class="da-tbl"><tr><th>Time</th><th>Student</th><th>Class</th><th>Mission</th><th>Type</th><th>IP</th><th>Result</th></tr>${R.map(r=>`<tr><td>${e(r[4].slice(0,2)+':'+r[4].slice(2))}</td><td><b>${e(r[1])}</b></td><td>${e(r[2])}</td><td>${e(r[3])}</td><td>${e(K[r[0]]||r[0])}</td><td>${e(r[5])}</td><td style="color:${(G[r[6]]||G.X)[1]};font-weight:650">${e((G[r[6]]||G.X)[0])}${r[7]?' · '+e(r[7]):''}</td></tr>`).join('')}</table></div></details>`;
+})();
