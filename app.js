@@ -3190,7 +3190,7 @@ Object.keys(Chart.instances).forEach(function(k){addLegend(Chart.instances[k])})
 }catch(e){}})();
 
 /* Results closed today (Daily Analysis). Kept apart from every average until the day is finished. */
-;(function(){const T=D.today,el=document.getElementById('daNow');if(!el||!T||!T.rows||!T.rows.length)return;
+;(function(){const T=D.today,el=document.getElementById('daNow');if(!el||!T||!T.rows||!T.rows.some(r=>r[6]!=='X'))return; // cancellations alone are entered ahead of time, so they do not show the day
  const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const n=new Date(),iso=n.toLocaleDateString('en-CA',{timeZone:'America/Phoenix'});
  const K={dual:'Dual',solo:'Solo',aatd:'AATD',brief:'Brief',ground:'Ground'},R=T.rows,c=g=>R.filter(r=>r[6]===g).length,day=new Date(T.d+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
  const S=((D.act||{}).days||[]).find(d=>d.d===T.d),sch=S?['dual','solo','aatd','brief'].reduce((s,k)=>s+((S[k]||{}).sch||0),0):0;const G={S:['Completed','#0b6a0b'],U:['Unsatisfactory','#b42323'],I:['Incomplete','#b06a00'],X:['Cancelled','#8a8a83']};
